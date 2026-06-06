@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe — Meet the version of you who already made it.</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Glows -->
+    <div class="ambient-glows">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">FutureMe</a>
+            <div class="nav-links">
+                <a href="#about">How it Works</a>
+                <a href="#reflection">Reflection</a>
+                <a href="#chat-portal" id="nav-chat-link" style="display: none;">Chat Portal</a>
+            </div>
+            <div class="nav-actions">
+                <span class="brand-badge">Akshaya's Agent</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="pill-badge">AI personal reflection portal</div>
+                <h1>Meet the version of you who already made it.</h1>
+                <p>FutureMe bridges the gap between today's struggles and tomorrow's triumphs. Share your ambitions and hurdles to receive wisdom from your future self.</p>
+                <div class="hero-actions">
+                    <a href="#reflection" class="btn btn-primary">Start Reflection</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-preview-container">
+                <div class="glass-card preview-card">
+                    <div class="preview-header">
+                        <div class="preview-pulse"></div>
+                        <span class="preview-title">TRANSMISSION FROM 2027</span>
+                    </div>
+                    <div class="preview-body">
+                        "Your daily actions must stop negotiating with your dreams. Consistency isn't a superpower, Nitish; it's a decision you make every morning at 6:00 AM."
+                    </div>
+                    <div class="preview-footer">
+                        <span>Tone: Brutally Honest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotional Hooks -->
+    <section id="about" class="hooks">
+        <div class="container">
+            <div class="hooks-grid">
+                <div class="glass-card hook-card">
+                    <h3>Deep Wisdom</h3>
+                    <p>Get personalized, emotionally intelligent counsel tailored specifically to your goals, fears, and struggles.</p>
+                </div>
+                <div class="glass-card hook-card">
+                    <h3>Concrete Action</h3>
+                    <p>Receive 3 targeted next moves and one micro-habit designed to break your current bottlenecks immediately.</p>
+                </div>
+                <div class="glass-card hook-card">
+                    <h3>Live Dialogue</h3>
+                    <p>Open a bidirectional conversation with your future self to discuss situations, choices, and dilemmas in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Section -->
+    <section id="reflection" class="app-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Begin Your Reflection</h2>
+                <p>Fill out details about your current trajectory. The more honest you are, the more powerful the transmission will be.</p>
+            </div>
+
+            <div class="app-container">
+                <div class="glowing-wrapper">
+                    <div class="app-card">
+                        <form id="futureme-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="name">Your Name</label>
+                                    <input type="text" id="name" class="form-control" placeholder="e.g., Nitish" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="age">Current Age</label>
+                                    <input type="number" id="age" class="form-control" placeholder="e.g., 23" min="1" max="120" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="goal">Your Main Dream / Goal</label>
+                                    <input type="text" id="goal" class="form-control" placeholder="e.g., Build a successful AI startup" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="struggle">Current Struggle / Obstacle</label>
+                                    <input type="text" id="struggle" class="form-control" placeholder="e.g., Lack of consistency & overthinking" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="one-year-vision">One-Year Vision (Where do you want to be?)</label>
+                                    <textarea id="one-year-vision" class="form-control" placeholder="e.g., Running a profitable AI startup with a small team and working from anywhere" required></textarea>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="tone">Choose FutureMe's Tone</label>
+                                    <select id="tone" class="form-control" required>
+                                        <option value="" disabled selected>Select Tone</option>
+                                        <option value="Motivational">Motivational (Warm, Inspiring)</option>
+                                        <option value="Brutally Honest">Brutally Honest (Direct, No Excuses)</option>
+                                        <option value="Calm Mentor">Calm Mentor (Wise, Peaceful)</option>
+                                        <option value="CEO Mode">CEO Mode (Strategic, High-performance)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
+                                Generate My FutureMe
+                            </button>
+                        </form>
+
+                        <!-- Loading State -->
+                        <div id="loading-state" class="loading-state">
+                            <div class="spinner"></div>
+                            <div id="loading-text" class="loading-text">Establishing timeline link...</div>
+                        </div>
+
+                        <!-- Result Container -->
+                        <div id="result-container" class="result-container">
+                            <div class="result-header">
+                                <span class="pill-badge" id="result-identity-tag">TRANSMISSION RECEIVED</span>
+                                <h3 class="result-heading" id="result-title">Message from your Future Self</h3>
+                            </div>
+                            
+                            <blockquote class="result-message" id="result-message">
+                                "..."
+                            </blockquote>
+
+                            <div class="result-block">
+                                <h4>Future Identity</h4>
+                                <p id="result-identity">...</p>
+                            </div>
+
+                            <div class="result-block">
+                                <h4>Next 3 Moves</h4>
+                                <ul id="result-moves">
+                                    <li>...</li>
+                                    <li>...</li>
+                                    <li>...</li>
+                                </ul>
+                            </div>
+
+                            <div class="result-block">
+                                <h4>One Habit to Start Today</h4>
+                                <p id="result-habit">...</p>
+                            </div>
+
+                            <div class="result-block">
+                                <h4>FutureMe Warning</h4>
+                                <p id="result-warning" class="warning-text">...</p>
+                            </div>
+
+                            <div class="result-block">
+                                <h4>Daily Mantra</h4>
+                                <p id="result-mantra" class="mantra-text">...</p>
+                            </div>
+
+                            <div class="result-actions">
+                                <button id="copy-btn" class="btn btn-secondary">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    Copy Wisdom
+                                </button>
+                                <button id="chat-transition-btn" class="btn btn-primary">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                                    Chat with FutureMe
+                                </button>
+                                <button id="regenerate-btn" class="btn btn-secondary">Regenerate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Portal Section (Initially Hidden) -->
+        <section id="chat-portal" class="chat-section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Dialogue with FutureMe</h2>
+                    <p>Speak directly with the version of you who already made it. Ask questions, seek advice, or discuss your current situation.</p>
+                </div>
+                
+                <div class="chat-interface-wrapper glowing-wrapper">
+                    <div class="chat-interface">
+                        <div class="chat-header">
+                            <div class="chat-avatar-pulse"></div>
+                            <div>
+                                <h3 id="chat-title-name">FutureMe</h3>
+                                <p id="chat-title-tone">Tone: Calm Mentor</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Dynamically populated messages -->
+                            <div class="message-bubble futureme-bubble">
+                                <div class="message-sender">FutureMe</div>
+                                <div class="message-text">I am here. We have built what you dreamed of. What is weighing on your mind today? Let's talk about it.</div>
+                            </div>
+                        </div>
+
+                        <!-- Typing Indicator -->
+                        <div class="typing-indicator" id="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        
+                        <form id="chat-form" class="chat-input-area">
+                            <input type="text" id="chat-input" class="form-control" placeholder="Ask your FutureMe anything..." required autocomplete="off">
+                            <button type="submit" class="btn btn-primary btn-send">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 FutureMe. Made by Akshaya's Agent. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+</body>
+</html>
